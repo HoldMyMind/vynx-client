@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vynx Client — Free Minecraft Client for Java Edition</title>
-  <meta name="description" content="Play Minecraft Java Edition 1.8.9 to 26.4.1+ from one lightweight Rust launcher. Modrinth & CurseForge hub, OneClient-style Multiplayer UI, Offline Skin Editor, and more." />
+  <title>Vynx</title>
+  <meta name="description" content="Play Minecraft Java Edition 1.8.9 to 26.4.1+ from one lightweight Rust launcher. Modrinth & CurseForge hub, custom Multiplayer UI, Offline Skin Editor, and more." />
   <link rel="icon" type="image/png" href="vynx_icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -407,13 +407,15 @@
     /* Interactive 3D Parallax Hero Inside Launcher Mockup */
     .lw-hero-scene {
       position: relative;
-      height: 262px;
+      min-height: 296px;
+      height: auto;
       background: linear-gradient(180deg, #0d1c0a 0%, #163011 65%, #0c1909 100%);
       border: 1px solid #1f3919;
       overflow: hidden;
-      padding: 22px 24px;
+      padding: 20px 22px;
       display: flex;
       justify-content: space-between;
+      align-items: stretch;
       gap: 18px;
     }
     .scene-layer {
@@ -486,31 +488,34 @@
     .lw-news-box {
       position: relative;
       z-index: 2;
-      width: 245px;
-      background: rgba(9, 16, 8, 0.86);
+      width: 248px;
+      flex-shrink: 0;
+      background: rgba(9, 16, 8, 0.88);
       border: 1px solid #305626;
       border-top: 2.5px solid var(--green);
-      padding: 11px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      justify-content: flex-start;
+      gap: 6px;
+      overflow: hidden;
     }
     .lw-news-hdr {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       color: var(--green-bright);
     }
     .lw-news-new { background: var(--green); color: #fff; font-size: 9px; padding: 2px 5px; }
     .lw-news-item {
-      background: rgba(16, 28, 14, 0.88);
+      background: rgba(16, 28, 14, 0.9);
       border: 1px solid #1e3618;
-      padding: 7px 8px;
+      padding: 6px 8px;
     }
-    .lw-news-item strong { display: block; font-size: 11.5px; color: var(--text); }
-    .lw-news-item p { font-size: 10.5px; color: var(--text-sub); margin-top: 2px; line-height: 1.35; }
+    .lw-news-item strong { display: block; font-size: 11px; color: var(--text); }
+    .lw-news-item p { font-size: 10px; color: var(--text-sub); margin-top: 2px; line-height: 1.32; }
 
     .lw-edition-bar {
       background: #0f1b0c;
@@ -702,12 +707,11 @@
       background: linear-gradient(135deg, #101b0e 0%, #0b110a 100%);
       border: 1px solid var(--border-bright);
       border-radius: 18px;
-      padding: 44px 36px;
-      display: flex;
+      padding: 40px 36px;
+      display: grid;
+      grid-template-columns: 1fr auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      flex-wrap: wrap;
+      gap: 36px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
     }
     .cta-box h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; letter-spacing: -0.02em; }
@@ -827,6 +831,7 @@
 
     @media (max-width: 920px) {
       .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+      .cta-box { grid-template-columns: 1fr; gap: 24px; }
       .nav-links { display: none; }
       .lw-body { grid-template-columns: 1fr; }
       .lw-sidebar { display: none; }
@@ -886,7 +891,7 @@
 
           <div class="hero-right">
             <p class="hero-desc" data-i18n="hero_desc">
-              Play Minecraft Java Edition (1.8.9 – 26.4.1+) from one ultra-fast Rust launcher. Built-in Modrinth &amp; CurseForge hub, OneClient-style Multiplayer UI, and offline skin editor.
+              Play Minecraft Java Edition (1.8.9 - 26.4.1+) from one ultra-fast Rust launcher. Built-in Modrinth &amp; CurseForge hub, custom Multiplayer UI, and offline skin editor.
             </p>
             <div class="hero-cta-row">
               <a class="btn-voxel large" href="https://github.com/HoldMyMind/vynx-client/releases/latest/download/VynxClient.exe">
@@ -917,7 +922,7 @@
                 <span>Vynx Client</span>
               </div>
               <div class="lw-win-btns">
-                <span>EN</span><span>—</span><span>□</span><span>×</span>
+                <span>EN</span><span>&minus;</span><span>□</span><span>×</span>
               </div>
             </div>
 
@@ -979,7 +984,7 @@
                         <span class="lw-news-new">NEW</span>
                       </div>
                       <div class="lw-news-item">
-                        <strong>OneClient Multiplayer UI</strong>
+                        <strong>Custom Multiplayer UI</strong>
                         <p>Sleek server list overhaul with live Vynx / Vanilla switcher.</p>
                       </div>
                       <div class="lw-news-item">
@@ -1091,7 +1096,7 @@
                       <small style="color:var(--text-sub);font-size:11.5px;">Live top-right <b>Switch UI</b> toggle lets you flip between Vynx UI and Vanilla anytime.</small>
                     </div>
                     <div class="ig-card">
-                      <span class="ig-badge">OneClient-Style Multiplayer Screen</span>
+                      <span class="ig-badge">Vynx Multiplayer Screen</span>
                       <div class="ig-mini-frame">
                         <div class="ig-srv-row"><strong>play.vynx.net</strong><span>184/2000 ▂▄▆█</span></div>
                         <div class="ig-srv-row"><strong>mc.hypixel.net</strong><span>42,108 ▂▄▆█</span></div>
@@ -1117,7 +1122,7 @@
         <div class="sec-head">
           <span class="sec-eyebrow" data-i18n="feat_eyebrow">Built in Pure Rust</span>
           <h2 data-i18n="feat_title">Everything you need. Zero Electron bloat.</h2>
-          <p data-i18n="feat_sub">Designed for speed, clean square aesthetics, and effortless modding — packaged into one standalone portable executable.</p>
+          <p data-i18n="feat_sub">Designed for speed, clean square aesthetics, and effortless modding, packed into one standalone portable executable.</p>
         </div>
 
         <div class="bento-grid">
@@ -1142,7 +1147,7 @@
           <article class="bento-card">
             <div class="bento-icon">🎨</div>
             <h3 data-i18n="f4_t">Custom In-Game Vynx UI</h3>
-            <p data-i18n="f4_d">Ornate bottom-left Title Screen &amp; OneClient-inspired Multiplayer screen injected cleanly via ASM 9.10.1, switchable live back to Vanilla anytime.</p>
+            <p data-i18n="f4_d">Ornate bottom-left Title Screen &amp; redesigned Multiplayer screen injected cleanly via ASM 9.10.1, switchable live back to Vanilla anytime.</p>
           </article>
 
           <article class="bento-card">
@@ -1166,7 +1171,7 @@
         <div class="cta-box">
           <div>
             <h2 data-i18n="cta_title">Ready to launch with Vynx Client?</h2>
-            <p data-i18n="cta_desc">Download the latest standalone Windows build for free. No installer required — just run VynxClient.exe and play.</p>
+            <p data-i18n="cta_desc">Download the latest standalone Windows build for free. No installer required, just run VynxClient.exe and play.</p>
 
             <div class="donate-row">
               <a class="btn-kofi" href="https://ko-fi.com/devivyn" target="_blank" rel="noopener">☕ Buy Ivyn a Coffee (Ko-fi)</a>
@@ -1190,7 +1195,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>© 2027 <strong>Vynx Client</strong> — Made by <strong>Ivyn</strong>. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</div>
+      <div>© 2027 <strong>Vynx</strong> by <strong>Ivyn</strong>. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</div>
       <div class="footer-links">
         <a href="https://github.com/HoldMyMind/vynx-client" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/HoldMyMind/vynx-client/releases" target="_blank" rel="noopener">Releases</a>
@@ -1206,8 +1211,8 @@
       <span class="float-tag"><i></i> VYNX v1.3</span>
       <button class="float-close" onclick="document.getElementById('floatUpdate').style.display='none'" aria-label="Close">×</button>
     </div>
-    <h4 data-i18n="float_t">OneClient Multiplayer &amp; 26.4.1</h4>
-    <p data-i18n="float_d">New OneClient-style server list UI + full Java 25 support.</p>
+    <h4 data-i18n="float_t">New Multiplayer UI &amp; 26.4.1</h4>
+    <p data-i18n="float_d">Redesigned server list UI + full Java 25 support.</p>
   </div>
 
   <a class="float-support" href="#support">
@@ -1261,13 +1266,13 @@
         nav_download: 'Get Vynx ↓',
         hero_line1: 'Free Minecraft',
         hero_line2: 'Client',
-        hero_desc: 'Play Minecraft Java Edition (1.8.9 – 26.4.1+) from one ultra-fast Rust launcher. Built-in Modrinth & CurseForge hub, OneClient-style Multiplayer UI, and offline skin editor.',
+        hero_desc: 'Play Minecraft Java Edition (1.8.9 - 26.4.1+) from one ultra-fast Rust launcher. Built-in Modrinth & CurseForge hub, custom Multiplayer UI, and offline skin editor.',
         hero_cta: 'Download for Windows',
         hero_releases: 'All releases & source code on GitHub ↗',
         mock_sub: 'Minecraft Java Edition Launcher • Made by Ivyn',
         feat_eyebrow: 'Built in Pure Rust',
         feat_title: 'Everything you need. Zero Electron bloat.',
-        feat_sub: 'Designed for speed, clean square aesthetics, and effortless modding — packaged into one standalone portable executable.',
+        feat_sub: 'Designed for speed, clean square aesthetics, and effortless modding, packed into one standalone portable executable.',
         f1_t: 'Single Portable .EXE',
         f1_d: 'Written in pure Rust + egui (~8.7 MB). No Node.js, no Chromium, instant launch, auto-hides while playing and restores immediately on exit.',
         f2_t: 'Every Version & Loader',
@@ -1275,16 +1280,16 @@
         f3_t: 'Modrinth + CurseForge Hub',
         f3_d: 'Browse & 1-click install Mods, Shaders, Resource Packs, Data Packs & Modpacks with Grid/List view, categories, and multi-screenshot galleries.',
         f4_t: 'Custom In-Game Vynx UI',
-        f4_d: 'Ornate bottom-left Title Screen & OneClient-inspired Multiplayer screen injected cleanly via ASM 9.10.1, switchable live back to Vanilla anytime.',
+        f4_d: 'Ornate bottom-left Title Screen & redesigned Multiplayer screen injected cleanly via ASM 9.10.1, switchable live back to Vanilla anytime.',
         f5_t: 'Microsoft + Offline Alts & Skins',
         f5_d: 'Official Microsoft OAuth sign-in plus unlimited Offline accounts with unlocked Multiplayer and a built-in local pixel skin editor & URL importer.',
         f6_t: 'Smart Crash Handler & Themes',
         f6_d: 'Automatic diagnosis for OOM, Java, OpenGL & Mod conflicts, 3 launcher themes (Forest, Obsidian, Light), and English / Tiếng Việt / 中文 support.',
         cta_title: 'Ready to launch with Vynx Client?',
-        cta_desc: 'Download the latest standalone Windows build for free. No installer required — just run VynxClient.exe and play.',
+        cta_desc: 'Download the latest standalone Windows build for free. No installer required, just run VynxClient.exe and play.',
         smartscreen: '<strong>Windows SmartScreen note:</strong> Since Vynx Client is an indie open-source app without a paid EV code-signing certificate, Windows may show a "Windows protected your PC" popup on first run. Click <b>More info → Run anyway</b> to launch safely.',
-        float_t: 'OneClient Multiplayer & 26.4.1',
-        float_d: 'New OneClient-style server list UI + full Java 25 support.',
+        float_t: 'New Multiplayer UI & 26.4.1',
+        float_d: 'Redesigned server list UI + full Java 25 support.',
         float_sup: 'Support Ivyn'
       },
       vi: {
@@ -1296,13 +1301,13 @@
         nav_download: 'Tải Vynx ↓',
         hero_line1: 'Minecraft Client',
         hero_line2: 'Miễn Phí',
-        hero_desc: 'Chơi Minecraft Java Edition (1.8.9 – 26.4.1+) trong một launcher Rust siêu nhẹ. Tích hợp kho Modrinth & CurseForge, giao diện Multiplayer kiểu OneClient và trình sửa skin offline.',
+        hero_desc: 'Chơi Minecraft Java Edition (1.8.9 - 26.4.1+) trong một launcher Rust siêu nhẹ. Tích hợp kho Modrinth & CurseForge, giao diện Multiplayer mới và trình sửa skin offline.',
         hero_cta: 'Tải cho Windows',
         hero_releases: 'Xem các phiên bản & mã nguồn trên GitHub ↗',
         mock_sub: 'Minecraft Java Edition Launcher • Làm bởi Ivyn',
         feat_eyebrow: 'Viết bằng Pure Rust',
         feat_title: 'Đầy đủ tính năng. Không nặng máy như Electron.',
-        feat_sub: 'Thiết kế vuông vức sắc nét, khởi động tức thì và tối ưu cài mod — gói gọn duy nhất trong 1 file .exe portable.',
+        feat_sub: 'Thiết kế vuông vức sắc nét, khởi động tức thì và tối ưu cài mod, gói gọn duy nhất trong 1 file .exe portable.',
         f1_t: '1 File .EXE Portable Duy Nhất',
         f1_d: 'Viết bằng Rust + egui (~8.7 MB). Không Node.js, không Chromium, tự ẩn khi vào game và tự bật lại ngay khi thoát hoặc crash.',
         f2_t: 'Mọi Phiên Bản & Mod Loader',
@@ -1310,16 +1315,16 @@
         f3_t: 'Kho Modrinth + CurseForge',
         f3_d: 'Tìm & cài 1 chạm Mods, Shaders, Resource Packs, Data Packs & Modpacks với chế độ Grid/List, bộ lọc thể loại và bộ ảnh chụp.',
         f4_t: 'Giao Diện Trong Game Độc Quyền',
-        f4_d: 'Menu chính góc trái sắc nét & bảng Multiplayer kiểu OneClient, hỗ trợ đổi trực tiếp giữa giao diện Vynx và Minecraft gốc bất kỳ lúc nào.',
+        f4_d: 'Menu chính góc trái sắc nét & bảng Multiplayer thiết kế lại, hỗ trợ đổi trực tiếp giữa giao diện Vynx và Minecraft gốc bất kỳ lúc nào.',
         f5_t: 'Tài Khoản Microsoft, Alt & Skin',
         f5_d: 'Đăng nhập Microsoft OAuth chính chủ, không giới hạn Alt offline (chơi được Multiplayer) kèm trình vẽ & tải skin offline trực tiếp.',
         f6_t: 'Crash Handler & 3 Chủ Đề',
         f6_d: 'Tự chẩn đoán lỗi thiếu RAM, Java, OpenGL, xung đột Mod; hỗ trợ 3 theme (Xanh Rừng, Đen Xanh, Sáng) và 3 ngôn ngữ Anh / Việt / Trung.',
         cta_title: 'Sẵn sàng trải nghiệm Vynx Client?',
-        cta_desc: 'Tải bản Windows portable mới nhất hoàn toàn miễn phí. Không cần cài đặt phức tạp — tải về mở VynxClient.exe là chơi ngay.',
+        cta_desc: 'Tải bản Windows portable mới nhất hoàn toàn miễn phí. Không cần cài đặt phức tạp, tải về mở VynxClient.exe là chơi ngay.',
         smartscreen: '<strong>Lưu ý Windows SmartScreen:</strong> Vì Vynx Client là phần mềm indie mã nguồn mở chưa mua chứng chỉ EV trả phí, Windows có thể hiện bảng xanh bảo vệ ở lần mở đầu. Chỉ cần bấm <b>More info (Thông tin thêm) → Run anyway (Vẫn chạy)</b>.',
-        float_t: 'Multiplayer OneClient & 26.4.1',
-        float_d: 'Bảng server kiểu OneClient mới + hỗ trợ đầy đủ Java 25.',
+        float_t: 'Multiplayer Mới & 26.4.1',
+        float_d: 'Bảng server thiết kế lại + hỗ trợ đầy đủ Java 25.',
         float_sup: 'Ủng hộ Ivyn'
       },
       zh: {
@@ -1331,7 +1336,7 @@
         nav_download: '下载 Vynx ↓',
         hero_line1: '免费 Minecraft',
         hero_line2: '客户端',
-        hero_desc: '使用纯 Rust 打造的超轻量启动器畅玩 Minecraft Java 版（1.8.9 – 26.4.1+）。内置 Modrinth 与 CurseForge 资源库、OneClient 风格多人界面与离线皮肤编辑器。',
+        hero_desc: '使用纯 Rust 打造的超轻量启动器畅玩 Minecraft Java 版（1.8.9 - 26.4.1+）。内置 Modrinth 与 CurseForge 资源库、全新多人界面与离线皮肤编辑器。',
         hero_cta: '下载 Windows 版',
         hero_releases: '在 GitHub 查看所有版本与源码 ↗',
         mock_sub: 'Minecraft Java 版启动器 • Ivyn 制作',
@@ -1345,7 +1350,7 @@
         f3_t: 'Modrinth + CurseForge 资源库',
         f3_d: '一键浏览并安装模组、光影、材质包、数据包与整合包，支持网格/列表视图、分类筛选与多图预览。',
         f4_t: '专属游戏内 Vynx 界面',
-        f4_d: '精美左下角主菜单与 OneClient 风格多人服务器列表，基于 ASM 9.10.1 注入，支持随时一键切回原版界面。',
+        f4_d: '精美左下角主菜单与全新设计的多人服务器列表，基于 ASM 9.10.1 注入，支持随时一键切回原版界面。',
         f5_t: '微软正版 + 离线账号与皮肤',
         f5_d: '支持官方微软 OAuth 登录与无限离线账号（畅玩多人模式），内置本地像素皮肤绘制与在线导入。',
         f6_t: '智能崩溃分析与多主题',
@@ -1353,8 +1358,8 @@
         cta_title: '准备好体验 Vynx Client 了吗？',
         cta_desc: '免费下载最新 Windows 单文件便携版。无需安装向导，直接运行 VynxClient.exe 即可开玩。',
         smartscreen: '<strong>Windows SmartScreen 提示：</strong>由于 Vynx Client 是独立开源软件，未购买昂贵的 EV 代码签名证书，首次运行可能弹出 Windows 保护提示。点击<b>更多信息 → 仍要运行</b>即可安全启动。',
-        float_t: 'OneClient 多人界面 & 26.4.1',
-        float_d: '全新 OneClient 风格服务器列表 + 完整支持 Java 25。',
+        float_t: '全新多人界面 & 26.4.1',
+        float_d: '重构服务器列表界面 + 完整支持 Java 25。',
         float_sup: '支持 Ivyn'
       }
     };
