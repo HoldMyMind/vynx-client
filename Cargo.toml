@@ -1,0 +1,28 @@
+[package]
+name = "mc-launcher"
+version = "1.0.0"
+edition = "2021"
+description = "Boxy Minecraft Java Edition Launcher built in pure Rust with Microsoft & Offline Alt accounts and multi-version/snapshot support"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"] }
+egui = "0.31"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+md-5 = "0.10"
+hex = "0.4"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+dirs = "6"
+rfd = "0.15"
+open = "5"
+chrono = { version = "0.4", features = ["clock"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

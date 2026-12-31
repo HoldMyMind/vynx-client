@@ -1,0 +1,17 @@
+# Rust build output (hundreds of MB — never commit)
+/target/
+**/*.rs.bk
+
+# Compiled Windows binaries (upload VynxClient.exe to GitHub Releases instead!)
+VynxClient.exe
+VynxClient_*.exe
+*.pdb
+
+# Local OS / editor / temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+.vscode/
+.idea/
